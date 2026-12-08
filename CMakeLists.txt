@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.29)
 
-project(RandomTreasureDrop VERSION 1.1.45 LANGUAGES CXX RC)
+project(RandomTreasureDrop VERSION 1.1.47 LANGUAGES CXX RC)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,7 +20,7 @@ else()
     FetchContent_Declare(
         D2RLoaderPluginSDK
         GIT_REPOSITORY https://github.com/D2RLoader/PluginSDK.git
-        GIT_TAG 03a5af9e0feb3f95f95e148e330e01f6635950df
+        GIT_TAG 0c9b99a032c88d6326f791b0b097eec80f943c4e
         GIT_PROGRESS TRUE
     )
     FetchContent_MakeAvailable(D2RLoaderPluginSDK)

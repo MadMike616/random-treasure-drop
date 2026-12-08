@@ -232,7 +232,7 @@ constexpr D2RL::PluginInfo Info{
     .abiVersion = D2RL_PLUGIN_ABI_VERSION,
     .id = PluginId,
     .name = "Random Treasure Drop",
-    .version = "1.1.45",
+    .version = "1.1.47",
     .author = "MadMike",
     .description = "Adds independently rolled bonus drops at selected Treasure Class sources.",
     .flags = D2RL::PluginFlags::Server | D2RL::PluginFlags::NativeHooks,
@@ -257,6 +257,7 @@ std::vector<TreasureClassInfo> TreasureClasses;
 std::unordered_map<std::string, std::uint32_t> TreasureClassByName;
 std::unordered_map<std::uint64_t, std::vector<std::uint32_t>> TreasureClassByHash;
 std::vector<std::pair<std::uint32_t, std::size_t>> ActiveRules;
+std::unordered_map<std::uint32_t, std::vector<std::size_t>> ActiveRulesByRow;
 std::vector<RuleDropState> RuleDropStates;
 std::uint64_t GameGeneration{};
 std::mutex StateMutex;
@@ -1983,12 +1984,10 @@ void __fastcall DropTreasureClassHook(
         bool matchesSelectedRow{};
         {
             const std::lock_guard<std::mutex> lock(StateMutex);
-            for (const auto& [selectedRowIndex, ruleIndex] : ActiveRules) {
-                if (selectedRowIndex == rowIndex && ruleIndex < Rules.size()) {
-                    matchesSelectedRow = true;
-                    break;
-                }
-            }
+            const auto selected = ActiveRulesByRow.find(rowIndex);
+            matchesSelectedRow = selected != ActiveRulesByRow.end()
+                && std::any_of(selected->second.begin(), selected->second.end(),
+                    [](const auto index) { return index < Rules.size(); });
         }
         if (!matchesSelectedRow) return;
         if (!EnableBonusDrops) return;
@@ -2006,8 +2005,10 @@ void __fastcall DropTreasureClassHook(
         std::vector<BonusDrop> earnedDrops;
         {
             const std::lock_guard<std::mutex> lock(StateMutex);
-            for (const auto& [selectedRow, ruleIndex] : ActiveRules) {
-                if (selectedRow != rowIndex || ruleIndex >= Rules.size()) continue;
+            const auto selected = ActiveRulesByRow.find(rowIndex);
+            if (selected == ActiveRulesByRow.end()) return;
+            for (const auto ruleIndex : selected->second) {
+                if (ruleIndex >= Rules.size()) continue;
                 const auto& rule = Rules[ruleIndex];
                 if (rule.oncePerGame
                         && (ruleIndex >= RuleDropStates.size()
@@ -2166,7 +2167,7 @@ void __cdecl OnDataTablesLoaded(
     {
         const std::lock_guard<std::mutex> lock(StateMutex);
         ++GameGeneration;
-        ActiveRules.clear();
+        ActiveRules.clear(); ActiveRulesByRow.clear();
         RuleDropStates.clear();
         TreasureClassByHash.clear();
         RecentDropEvents.fill(RecentDropEvent{});
@@ -2266,7 +2267,7 @@ void __cdecl OnGameJoined(
     {
         const std::lock_guard<std::mutex> lock(StateMutex);
         ++GameGeneration;
-        ActiveRules.clear();
+        ActiveRules.clear(); ActiveRulesByRow.clear();
         RuleDropStates.assign(Rules.size(), RuleDropState{});
         RecentDropEvents.fill(RecentDropEvent{});
         RecentDropEventNext = 0;
@@ -2287,7 +2288,7 @@ void __cdecl OnGameJoined(
             if (selector.sourceRowIndices.empty()) {
                 Context->LogError(
                     "RandomTreasureDrop: a configured droptable selector resolved incorrectly; custom drops are disabled.");
-                ActiveRules.clear();
+                ActiveRules.clear(); ActiveRulesByRow.clear();
                 GameActive.store(false, std::memory_order_release);
                 return;
             }
@@ -2301,7 +2302,7 @@ void __cdecl OnGameJoined(
                             - sourceOffset) {
                     Context->LogError(
                         "RandomTreasureDrop: a selected droptable row was outside the validated source table; custom drops are disabled.");
-                    ActiveRules.clear();
+                    ActiveRules.clear(); ActiveRulesByRow.clear();
                     GameActive.store(false, std::memory_order_release);
                     return;
                 }
@@ -2309,7 +2310,7 @@ void __cdecl OnGameJoined(
                 if (runtimeRow >= runtimeRowCount) {
                     Context->LogError(
                         "RandomTreasureDrop: a selected droptable row was outside the validated runtime table; custom drops are disabled.");
-                    ActiveRules.clear();
+                    ActiveRules.clear(); ActiveRulesByRow.clear();
                     GameActive.store(false, std::memory_order_release);
                     return;
                 }
@@ -2320,6 +2321,7 @@ void __cdecl OnGameJoined(
                 selector.sourceRowIndices[selectedRowIndex];
             const auto runtimeRow = selectedSourceRow + sourceOffset;
             ActiveRules.emplace_back(runtimeRow, ruleIndex);
+            ActiveRulesByRow[runtimeRow].push_back(ruleIndex);
             char message[160]{};
             (void)std::snprintf(message, sizeof(message),
                 "RandomTreasureDrop: item%u selected a droptable for this game.",
@@ -2355,7 +2357,7 @@ void __cdecl OnGameLeft(
     {
         const std::lock_guard<std::mutex> lock(StateMutex);
         ++GameGeneration;
-        ActiveRules.clear();
+        ActiveRules.clear(); ActiveRulesByRow.clear();
         RuleDropStates.clear();
         RecentDropEvents.fill(RecentDropEvent{});
         RecentDropEventNext = 0;
@@ -2437,7 +2439,7 @@ void Shutdown() noexcept {
     {
         const std::lock_guard<std::mutex> lock(StateMutex);
         ++GameGeneration;
-        ActiveRules.clear();
+        ActiveRules.clear(); ActiveRulesByRow.clear();
         RuleDropStates.clear();
         RecentDropEvents.fill(RecentDropEvent{});
         RecentDropEventNext = 0;

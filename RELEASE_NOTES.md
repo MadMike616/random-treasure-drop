@@ -1,7 +1,6 @@
-## Changes
+# Random Treasure Drop 1.1.47
 
-- Clarified first-launch configuration creation. Existing treasure-drop rules and settings are unchanged.
+- Update to Plugin ABI 5.
+- Retain cached treasure-class lookup and existing configured drop rules.
 
-## Compatibility
-
-Windows x64; D2RLoader PluginSDK 0.4.0 / Plugin ABI 4. Existing native layout checks and previously documented testing limits remain applicable. This maintenance build has not been retested in-game.
+Windows x64; D2RLoader 1.4.1-beta, Plugin ABI 5. Preserve existing configuration and user data when updating.

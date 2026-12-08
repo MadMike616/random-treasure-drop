@@ -1,12 +1,12 @@
 # Random Treasure Drop
 
-Current release: 1.1.45. Clarified first-launch configuration creation. Existing treasure-drop rules and settings are unchanged.
+Current release: **1.1.47**. Windows x64; **D2RLoader 1.4.1-beta / Plugin ABI 5**. Built with PluginSDK 0.4.0, pinned to `0c9b99a032c88d6326f791b0b097eec80f943c4e`. Existing native byte/layout validation remains enabled.
 
 Random Treasure Drop is a D2RLoader plugin that creates independently rolled bonus items from configured Treasure Class rows. The game's normal drop routine runs unchanged; a successful plugin roll creates one additional item at the source unit's location when available.
 
 ## Install
 
-Automatic table setup is available in v1.1.43 and later. You need D2RLoader with Plugin ABI 4 support. In the standard mod layout, the loose game data is in `mods/<ModName>/<ModName>.mpq/data/`, where `<ModName>.mpq` is a directory. The mod must be writable if the installer needs to add missing tables.
+Automatic table setup is available in v1.1.43 and later. You need D2RLoader with Plugin ABI 5 support. In the standard mod layout, the loose game data is in `mods/<ModName>/<ModName>.mpq/data/`, where `<ModName>.mpq` is a directory. The mod must be writable if the installer needs to add missing tables.
 
 1. Check which files your configuration needs using the table below. Keep the mod's existing loose files and reuse any originals already under `mods/<ModName>/d2rloader/plugins/basefiles-and-backups/basefiles/`. Use Ladik's Casc Viewer to extract missing originals from your installed game. For example, save `data/global/excel/treasureclassex.txt` from CASC as `basefiles/global/excel/treasureclassex.txt` (leave out the leading `data/`).
 2. With the game closed, download the DLL from the [Releases page](https://github.com/MadMike616/random-treasure-drop/releases) and put it in `mods/<ModName>/d2rloader/plugins/`. First launch creates `d2rloader/config/random-treasure-drop.toml` automatically. Close the game, configure the desired item groups, and launch again. Keep your existing TOML when upgrading.
@@ -91,7 +91,7 @@ Logs confirm group selections and successful bonus drops. They never identify th
 
 ## Compatibility
 
-Verified with D2R builds `3.3.93847` and `3.4.95032`. The plugin is built with D2RLoader PluginSDK 0.4.0 (Plugin ABI 4) and requires its lifecycle and data-table services. It does not gate loading on a specific D2R version; before installing the native drop hook, it checks expected game-code signatures and the Treasure Class table layout, and leaves the hook uninstalled if validation fails.
+Verified with D2R builds `3.3.93847` and `3.4.95032`. The plugin is built with D2RLoader PluginSDK 0.4.0 (Plugin ABI 5) and requires its lifecycle and data-table services. It does not gate loading on a specific D2R version; before installing the native drop hook, it checks expected game-code signatures and the Treasure Class table layout, and leaves the hook uninstalled if validation fails.
 
 ## Build
 
@@ -130,3 +130,12 @@ Keep numbered item groups above the `[installation]` section so they remain
 top-level TOML settings. If a completed installation loses a required table, restore
 that file or close the game and set `complete = false` to rerun setup. Do the same
 when new configuration entries need additional base files that have not been installed.
+
+
+## Testing update 1.1.46
+
+Indexes selected rules by Treasure Class row while preserving rule order, random rolls and table-revision checks. Built with the documented SDK 0.4.0 / Plugin ABI 5 interface. Native hook targets and expected-byte witnesses are unchanged. In-game verification is pending.
+
+## Optional redistribution credit
+
+If you redistribute this plugin or a modified version, credit to **MadMike** in your README or release description is appreciated. This credit is optional under the MIT License and is not an additional license condition. MIT's copyright and license notice requirements still apply.

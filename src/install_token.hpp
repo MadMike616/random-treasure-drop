@@ -187,7 +187,7 @@ inline std::string WithoutSections(std::string_view text) {
         const auto count=end==text.npos ? text.size() : end+1;
         const auto line=text.substr(0,count);
         const auto head=Header(line);
-        if (!head.empty()) skip=head=="installation" || head.starts_with("installation.");
+        if (!head.empty()) skip=head=="installation" || head.starts_with("installation.") || head=="iht" || head.starts_with("iht.");
         if (!skip) out+=line;
         else if (end!=text.npos) out+='\n';
         text.remove_prefix(count);
