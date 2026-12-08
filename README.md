@@ -1,6 +1,6 @@
 # Random Treasure Drop
 
-Current release: **1.1.47**. Windows x64; **D2RLoader 1.4.1-beta / Plugin ABI 5**. Built with PluginSDK 0.4.0, pinned to `0c9b99a032c88d6326f791b0b097eec80f943c4e`. Existing native byte/layout validation remains enabled.
+Current release: **1.1.47**. Windows x64; **D2RLoader 1.4.1-beta / Plugin ABI 5**. Built with PluginSDK 0.5.0, pinned to `8d6bf3633554800f0f870d9ae84fc1935ce223a3`. Existing native byte/layout validation remains enabled.
 
 Random Treasure Drop is a D2RLoader plugin that creates independently rolled bonus items from configured Treasure Class rows. The game's normal drop routine runs unchanged; a successful plugin roll creates one additional item at the source unit's location when available.
 
@@ -91,7 +91,7 @@ Logs confirm group selections and successful bonus drops. They never identify th
 
 ## Compatibility
 
-Verified with D2R builds `3.3.93847` and `3.4.95032`. The plugin is built with D2RLoader PluginSDK 0.4.0 (Plugin ABI 5) and requires its lifecycle and data-table services. It does not gate loading on a specific D2R version; before installing the native drop hook, it checks expected game-code signatures and the Treasure Class table layout, and leaves the hook uninstalled if validation fails.
+Verified with D2R builds `3.3.93847` and `3.4.95032`. The plugin is built with D2RLoader PluginSDK 0.5.0 (Plugin ABI 5) and requires its lifecycle and data-table services. It does not gate loading on a specific D2R version; before installing the native drop hook, it checks expected game-code signatures and the Treasure Class table layout, and leaves the hook uninstalled if validation fails.
 
 ## Build
 
@@ -102,7 +102,7 @@ cmake -S . -B build -A x64
 cmake --build build --config Release
 ```
 
-The build fetches the pinned D2RLoader PluginSDK 0.4.0 revision. To build offline, configure with `RANDOM_TREASURE_DROP_LOCAL_SDK_DIR` set to a local PluginSDK checkout.
+The build fetches the pinned D2RLoader PluginSDK 0.5.0 revision. To build offline, configure with `RANDOM_TREASURE_DROP_LOCAL_SDK_DIR` set to a local PluginSDK checkout.
 
 ## License
 
@@ -134,7 +134,7 @@ when new configuration entries need additional base files that have not been ins
 
 ## Testing update 1.1.46
 
-Indexes selected rules by Treasure Class row while preserving rule order, random rolls and table-revision checks. Built with the documented SDK 0.4.0 / Plugin ABI 5 interface. Native hook targets and expected-byte witnesses are unchanged. In-game verification is pending.
+Indexes selected rules by Treasure Class row while preserving rule order, random rolls and table-revision checks. Built with the documented SDK 0.5.0 / Plugin ABI 5 interface. Native hook targets and expected-byte witnesses are unchanged. In-game verification is pending.
 
 ## Optional redistribution credit
 

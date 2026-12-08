@@ -10,7 +10,7 @@
 | Inventory updated | 2026-12-08 |
 | Source revision | Release runtime/config SHA-256 51c6ed8f5e859fdd407a2f3b8f6523b92683f8b0d009486de75d2b1295e74285 |
 | D2R build(s) audited | D2R 3.3.93847; D2R 3.4.95032 (prior runtime validation) |
-| D2RLoader SDK / Plugin ABI | SDK 0.4.0, ABI 5 |
+| D2RLoader SDK / Plugin ABI | SDK 0.5.0, ABI 5 |
 | Audit status | Partial |
 
 ## Scope and method
@@ -40,7 +40,7 @@ Release 1.1.45 source review: TOML installation completion and configuration mir
 
 Release 1.1.45 review: no native hook, patch, vtable, or OS input/message hook targets changed. Existing validation limits remain applicable.
 
-2026-12-06 optimization refresh: Indexes selected rules by Treasure Class row while preserving rule order, random rolls and table-revision checks. The interception-site table and native byte-contract sources were compared with the baseline and are unchanged. SDK 0.4.0 / ABI 5 retained by user decision. Live testing is pending.
+2026-12-06 optimization refresh: Indexes selected rules by Treasure Class row while preserving rule order, random rolls and table-revision checks. The interception-site table and native byte-contract sources were compared with the baseline and are unchanged. SDK 0.5.0 / ABI 5 retained by user decision. Live testing is pending.
 
 ABI 5 migration (2026-12-06): source-owned hook sites and expected-byte witnesses are retained from this plugin's own baseline. Rebuilt for D2RLoader 1.4.0-beta. Existing audit limitations remain; in-game verification is pending.
 

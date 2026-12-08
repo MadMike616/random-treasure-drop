@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(RANDOM_TREASURE_DROP_LOCAL_SDK_DIR "" CACHE PATH
-    "Optional local D2RLoader PluginSDK 0.4.0 include tree for offline builds")
+    "Optional local D2RLoader PluginSDK 0.5.0 include tree for offline builds")
 if(RANDOM_TREASURE_DROP_LOCAL_SDK_DIR)
     add_library(D2RLPlugin INTERFACE)
     add_library(D2RLPlugin::D2RLPlugin ALIAS D2RLPlugin)
@@ -20,7 +20,7 @@ else()
     FetchContent_Declare(
         D2RLoaderPluginSDK
         GIT_REPOSITORY https://github.com/D2RLoader/PluginSDK.git
-        GIT_TAG 0c9b99a032c88d6326f791b0b097eec80f943c4e
+        GIT_TAG 8d6bf3633554800f0f870d9ae84fc1935ce223a3
         GIT_PROGRESS TRUE
     )
     FetchContent_MakeAvailable(D2RLoaderPluginSDK)
