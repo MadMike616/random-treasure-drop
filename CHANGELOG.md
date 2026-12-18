@@ -1,4 +1,6 @@
-# Random Treasure Drop 1.1.47
+# Changelog
+
+## 1.1.47
 
 - Update to Plugin ABI 5.
 - Retain cached treasure-class lookup and existing configured drop rules.
